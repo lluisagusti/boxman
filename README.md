@@ -229,6 +229,7 @@ BOXMAN/
 - **Renderer:** WebGL2, ACES Filmic tone mapping, PCF shadow maps (2048²), instanced-mesh particle pools, procedural sky dome and water/lava shader with fog integration.
 - **Build:** `node build.mjs` (requires `npm install` first). It inlines the GLB, WOFF2 fonts, CSS and optimized Flux art into `index.html`.
 - **Local serve:** `npm run serve` → <http://127.0.0.1:8765/>. Opening `index.html` directly works too.
+- **Deploy:** `gh auth login` then `npm install` and `npm run deploy` builds `dist/` and publishes it to the `gh-pages` branch. Enable GitHub Pages for the repository with that branch as the source if it is not already enabled. The site is at <https://lluisagusti.github.io/boxman/>.
 - **Test mode:** add `?test=1` to disable the realtime render loop and drive the simulation deterministically with `window.__boxmanStep(seconds)`; `window.__boxmanRenderOnce()` renders one frame on demand. `?lowfx=1` disables shadows/antialiasing and caps the pixel ratio for very weak GPUs.
 
 ### Save data

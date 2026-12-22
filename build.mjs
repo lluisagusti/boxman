@@ -5,6 +5,8 @@ import * as esbuild from 'esbuild';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
+const publishBuild = Boolean(process.argv[2]);
+const outputDir = publishBuild ? path.resolve(root, process.argv[2]) : root;
 
 const result = await esbuild.build({
   entryPoints: [path.join(root, 'src/main.js')],
@@ -79,5 +81,7 @@ const html = `<!DOCTYPE html>
 </html>
 `;
 
-fs.writeFileSync(path.join(root, 'index.html'), html);
+fs.mkdirSync(outputDir, { recursive: true });
+fs.writeFileSync(path.join(outputDir, 'index.html'), html);
+if (publishBuild) fs.writeFileSync(path.join(outputDir, '.nojekyll'), '');
 console.log('Built index.html:', (Buffer.byteLength(html) / 1024).toFixed(1), 'KB', '| thumbnails:', Object.keys(thumbs).join(', ') || 'none');
