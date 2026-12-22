@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node build.mjs",
     "predeploy": "npm run build -- dist",
-    "deploy": "gh-pages -d dist -b gh-pages -t",
+    "deploy": "gh-pages -d dist -b gh-pages -t -v node_modules",
     "serve": "node server.mjs",
     "test": "node tests/functional.mjs && node tests/ai.mjs && node tests/ui.mjs"
   },
