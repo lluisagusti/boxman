@@ -1,0 +1,18 @@
+{
+  "name": "boxman",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BOXMAN: OPERATION STARFALL — a low-poly 3D platform shooter in one self-contained HTML file",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node server.mjs",
+    "test": "node tests/functional.mjs && node tests/ai.mjs && node tests/ui.mjs"
+  },
+  "dependencies": {
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0"
+  }
+}
